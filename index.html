@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FWFP | Future Water for Planet</title>
+
+<meta name="description" content="Future Water for Planet — helping people access clean water and protecting our planet's water resources.">
+
+<style>
+:root {
+    --blue: #078fc5;
+    --dark: #082d49;
+    --light: #eaf7ff;
+    --text: #29465b;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7fbff;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--dark);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.creator {
+    font-size: 13px;
+    color: #718594;
+}
+
+.creator a {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 90px 9%;
+    color: white;
+
+    background:
+    linear-gradient(90deg, #062c49e8, #062c4960),
+    url("https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=1900&q=85");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.eyebrow {
+    color: #85e3ff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.1;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: #70dcff;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #e6f6ff;
+    max-width: 620px;
+    margin-bottom: 30px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    padding: 14px 27px;
+    border-radius: 30px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #056f9c;
+    transform: translateY(-3px);
+}
+
+.button-outline {
+    background: transparent;
+    border: 2px solid white;
+    margin-left: 10px;
+}
+
+.button-outline:hover {
+    background: white;
+    color: var(--dark);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    max-width: 750px;
+    text-align: center;
+    margin: 0 auto 45px;
+}
+
+.section-heading small {
+    color: var(--blue);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: var(--dark);
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.2;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #647c8d;
+    margin-top: 12px;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+}
+
+.about-content {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+    font-size: 17px;
+}
+
+.about-content strong {
+    color: var(--blue);
+}
+
+/* MISSION */
+
+.mission {
+    background: var(--light);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 23px;
+}
+
+.card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 17px;
+    box-shadow: 0 7px 25px #092d490c;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #092d4918;
+}
+
+.icon {
+    font-size: 42px;
+}
+
+.card h3 {
+    color: var(--dark);
+    margin: 12px 0;
+    font-size: 20px;
+}
+
+.card p {
+    color: #647b8d;
+    font-size: 15px;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: white;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.project {
+    background: #f1f8fd;
+    border-radius: 17px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project:hover {
+    transform: translateY(-6px);
+}
+
+.project img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-info {
+    padding: 23px;
+}
+
+.project-info h3 {
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: #647b8d;
+    font-size: 15px;
+}
+
+/* WHY WATER MATTERS */
+
+.why {
+    background: #073b60;
+    color: white;
+    text-align: center;
+}
+
+.why h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 17px;
+}
+
+.why p {
+    max-width: 780px;
+    margin: auto;
+    color: #d9effa;
+    font-size: 17px;
+}
+
+.why .button {
+    margin-top: 28px;
+}
+
+/* DONATE */
+
+.donate {
+    background: var(--light);
+}
+
+.donate-box {
+    max-width: 530px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #092d4910;
+}
+
+.donate-box input,
+.donate-box select {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    border: 1px solid #cbdde9;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+.donate-box input:focus,
+.donate-box select:focus {
+    outline: 2px solid #8bdcff;
+}
+
+.donate-box button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#message {
+    text-align: center;
+    color: #087d64;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 12px;
+    color: #8193a0;
+    margin-top: 15px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: white;
+    text-align: center;
+}
+
+.contact p {
+    margin: 10px 0;
+}
+
+.contact a {
+    color: var(--blue);
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: #062b46;
+    color: #dceef7;
+    text-align: center;
+    padding: 35px 7%;
+}
+
+.footer-logo {
+    color: #70dcff;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+footer p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+footer a {
+    color: #70dcff;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .hero {
+        min-height: 570px;
+        padding: 75px 7%;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .button-outline {
+        margin: 12px 0 0;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a class="logo" href="#home">FWFP<span>.</span></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#mission">Mission</a>
+        <a href="#projects">Projects</a>
+        <a href="#donate">Donate</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="creator">
+        Created by
+        <a href="https://www.instagram.com/erj_17_?gwpx=MWZlcHoyemxoNmdkdA==" target="_blank" rel="noopener">
+            Erjigit
+        </a>
+    </div>
+
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Future Water for Planet
+        </div>
+
+        <h1>
+            Water is Life.<br>
+            <span>Protect Its Future.</span>
+        </h1>
+
+        <p>
+            We believe everyone deserves clean drinking water.
+            But providing water is not enough.
+            We must also protect rivers, lakes and oceans
+            from pollution for future generations.
+        </p>
+
+        <a href="#mission" class="button">
+            Explore Our Mission
+        </a>
+
+        <a href="#about" class="button button-outline">
+            Learn More
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="section-heading">
+        <small>Who We Are</small>
+        <h2>About FWFP</h2>
+        <p>Our idea is simple: help people and protect our planet.</p>
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            <strong>FWFP means Future Water for Planet.</strong>
+            It is a project created to support access to clean
+            drinking water and raise awareness about water pollution.
+            Millions of people face difficulties getting safe water.
+            At the same time, rivers, lakes and oceans are affected
+            by rubbish, plastic and pollution.
+        </p>
+
+        <br>
+
+        <p>
+            We want to encourage people to care about water,
+            use it responsibly and protect it.
+            Our goal is to help create a cleaner and healthier future
+            for everyone.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- MISSION -->
+
+<section class="mission" id="mission">
+
+    <div class="section-heading">
+        <small>What We Believe In</small>
+        <h2>Our Mission</h2>
+        <p>
+            We do not only want to provide clean water.
+            We also want to keep it clean.
+        </p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">💧</div>
+            <h3>Clean Water for People</h3>
+            <p>
+                Supporting access to safe drinking water,
+                water filters and wells for communities in need.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌊</div>
+            <h3>Protect Water Resources</h3>
+            <p>
+                Encouraging people to keep rivers, lakes
+                and oceans clean and free from rubbish.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">♻️</div>
+            <h3>Reduce Plastic Pollution</h3>
+            <p>
+                Promoting recycling and reducing plastic waste
+                that can harm nature and water resources.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌱</div>
+            <h3>Save Water for the Future</h3>
+            <p>
+                Teaching people to save water and use
+                natural resources responsibly.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+
+    <div class="section-heading">
+        <small>Take Action</small>
+        <h2>Our Projects</h2>
+        <p>
+            We want to support real solutions
+            for clean water and a healthier planet.
+        </p>
+    </div>
+
+    <div class="project-grid">
+
+        <div class="project">
+
+            <img
+                src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=900&q=85"
+                alt="Clean drinking water">
+
+            <div class="project-info">
+                <h3>Clean Drinking Water</h3>
+                <p>
+                    Supporting water wells, filters
+                    and safe drinking water for communities
+                    that need it.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="project">
+
+            <img
+                src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=900&q=85"
+                alt="Nature and water protection">
+
+            <div class="project-info">
+                <h3>Protect Water Resources</h3>
+                <p>
+                    Raising awareness about water pollution
+                    and encouraging people not to throw rubbish
+                    into rivers and lakes.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="project">
+
+            <img
+                src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15a?auto=format&fit=crop&w=900&q=85"
+                alt="Recycling and plastic waste">
+
+            <div class="project-info">
+                <h3>Reduce Plastic Pollution</h3>
+                <p>
+                    Promoting recycling and responsible habits
+                    to reduce plastic waste in nature.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- WHY WATER MATTERS -->
+
+<section class="why">
+
+    <h2>Every Drop Matters</h2>
+
+    <p>
+        Water is one of the most important resources on Earth.
+        Without clean water, people, animals and nature cannot
+        live healthy lives. We should not waste it or pollute it.
+        Together, we can protect water today and make a better
+        future for tomorrow.
+    </p>
+
+    <a href="#donate" class="button">
+        Support Our Idea
+    </a>
+
+</section>
+
+<!-- DONATE -->
+
+<section class="donate" id="donate">
+
+    <div class="section-heading">
+        <small>Be Part of the Change</small>
+        <h2>Support Our Mission</h2>
+        <p>
+            Every contribution can help support clean water
+            and environmental protection projects.
+        </p>
+    </div>
+
+    <div class="donate-box">
+
+        <form id="donation-form">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Your Name"
+                required>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Your Email"
+                required>
+
+            <select id="amount" required>
+                <option value="">Choose an amount</option>
+                <option value="5">$5</option>
+                <option value="10">$10</option>
+                <option value="20">$20</option>
+                <option value="50">$50</option>
+                <option value="100">$100</option>
+            </select>
+
+            <button type="submit" class="button">
+                Donate Now
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p class="disclaimer">
+            This is a demonstration form.
+            It does not process real payments
+            or send your personal information.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-heading">
+        <small>Stay Connected</small>
+        <h2>Contact Us</h2>
+        <p>
+            Thank you for caring about clean water
+            and the future of our planet.
+        </p>
+    </div>
+
+    <p>Follow our project on Instagram:</p>
+
+    <p>
+        <a
+            href="https://www.instagram.com/erj_17_?gwpx=MWZlcHoyemxoNmdkdA=="
+            target="_blank"
+            rel="noopener">
+            @erj_17_
+        </a>
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">FWFP.</div>
+
+    <p><strong>Future Water for Planet</strong></p>
+
+    <p>
+        Protecting Water Today,
+        Securing Our Future Tomorrow.
+    </p>
+
+    <p>
+        Created by
+        <a
+            href="https://www.instagram.com/erj_17_?gwpx=MWZlcHoyemxoNmdkdA=="
+            target="_blank"
+            rel="noopener">
+            Erjigit
+        </a>
+    </p>
+
+    <p>© 2026 FWFP. All rights reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.getElementById("donation-form").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const amount = document.getElementById("amount").value;
+
+    document.getElementById("message").textContent =
+        "Thank you, " + name +
+        "! You selected $" + amount +
+        ". Thank you for supporting our idea!";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
